@@ -323,7 +323,7 @@
     ];
   };
 
-  /* COINS START: slides 11-13, the coin analogy for independence and exchangeability */
+  /* COINS START: slides 12-13, the coin analogy for independence and exchangeability */
   const flipCoin = (tl, coin, at) => {                           // a coin jumps, spins and lands
     tl.to(coin, { y: -86, duration: 0.3, ease: 'power2.out' }, at);
     tl.to(coin, { y: 0, duration: 0.36, ease: 'bounce.out' }, at + 0.3);
@@ -512,7 +512,7 @@
     ];
   };
 
-  /* 18. The same work for more days: slide 8's converging ways to an espresso next, 3 for one day, 9 for two days, 27 for three days */
+  /* 18. The same work for more days: slide 9's converging ways to an espresso next, 3 for one day, 9 for two days, 27 for three days */
   S.moredays = () => {
     const q = (n, c) => gsap.utils.toArray(`#cp-c${n} ${c}`);
     const ways = (tl, n, at, st) => {                            // the paths run into the next order, one per case; then the sum
@@ -596,7 +596,7 @@
     (tl) => { blur(tl, '#od-line', 0, 0.55); },
   ];
 
-  /* slides 22-27 share the layout of slide 21: a table revealed column by column (or row by row), a card under it, the panel on the right */
+  /* slides 23-27 share the layout of slide 22: a table revealed column by column (or row by row), a card under it, the panel on the right */
   const cols = (tl, sel, at, st = 0.08) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: st }, at);
   const lines = (tl, sel, at, st = 0.9) => tl.fromTo(sel, { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.4, stagger: st }, at);
 
@@ -1263,6 +1263,11 @@
       (tl) => { blur(tl, '#dgx-line', 0, 0.55); },
     ];
   };
+
+  /* 2. Outline of the talk: one step, the rows come in order */
+  S.outline = () => [
+    (tl) => { title(tl, '#olx-title'); tl.fromTo('.olx-r', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.12 }, 0.5); },
+  ];
 
   /* 47. Open-source work: StarfishDB, then RelML, then PQL */
   S.opensrc = () => [
