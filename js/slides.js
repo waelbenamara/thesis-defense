@@ -88,7 +88,7 @@
       tl.fromTo('.arr .hd2', { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.45 }, 1.1);
       tl.fromTo('.ql', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.45, ease: IN, stagger: 0.45 }, 1.0);
     },
-    (tl) => { fade(tl, '#q-want', 0); },
+    (tl) => { fade(tl, '#q-want', 0); fade(tl, '#q-defs > div', 0.4, { stagger: 0.25 }); },
     (tl) => { blur(tl, '#q-line', 0, 0.55); },
   ];
 
@@ -323,7 +323,7 @@
     ];
   };
 
-  /* COINS START: slides 12-13, the coin analogy for independence and exchangeability */
+  /* COINS START: slides 14-13, the coin analogy for independence and exchangeability */
   const flipCoin = (tl, coin, at) => {                           // a coin jumps, spins and lands
     tl.to(coin, { y: -86, duration: 0.3, ease: 'power2.out' }, at);
     tl.to(coin, { y: 0, duration: 0.36, ease: 'bounce.out' }, at + 0.3);
@@ -512,7 +512,7 @@
     ];
   };
 
-  /* 18. The same work for more days: slide 9's converging ways to an espresso next, 3 for one day, 9 for two days, 27 for three days */
+  /* 18. The same work for more days: slide 11's converging ways to an espresso next, 3 for one day, 9 for two days, 27 for three days */
   S.moredays = () => {
     const q = (n, c) => gsap.utils.toArray(`#cp-c${n} ${c}`);
     const ways = (tl, n, at, st) => {                            // the paths run into the next order, one per case; then the sum
@@ -596,7 +596,7 @@
     (tl) => { blur(tl, '#od-line', 0, 0.55); },
   ];
 
-  /* slides 23-27 share the layout of slide 22: a table revealed column by column (or row by row), a card under it, the panel on the right */
+  /* slides 25-27 share the layout of slide 24: a table revealed column by column (or row by row), a card under it, the panel on the right */
   const cols = (tl, sel, at, st = 0.08) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: st }, at);
   const lines = (tl, sel, at, st = 0.9) => tl.fromTo(sel, { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.4, stagger: st }, at);
 
@@ -700,7 +700,7 @@
       (tl) => {                                                  // Tuesday's move: the table and the wheel of Tuesday take the place of Monday's
         swap(tl, '#gb-p3', '#gb-p4', 0); out(tl, '#gs-tab, #gb-wheel, #gb-wc, #gb-cnt', 0.2, 0.3); fade(tl, '#gb-cnt2', 0.5, 0.5); fade(tl, '#gs-tab2', 0.9, 0.5); wheelIn(tl, '#gb-wheel2', '#gb-wc2', 0.9);
       },
-      (tl) => { swap(tl, '#gb-p4', '#gb-p5', 0); spin(tl, '#gb-wheel2', 0.4); tl.to('#gs-tab2 .mv-pick td', { backgroundColor: '#FFF6D1', duration: 0.4 }, 2.9); fade(tl, '#gb-n3', 3.2); },
+      (tl) => { swap(tl, '#gb-p4', '#gb-p5', 0); spin(tl, '#gb-wheel2', 0.4); tl.to('#gs-tab2 .mv-pick td', { backgroundColor: '#FFF6D1', duration: 0.4 }, 2.9); fade(tl, '#gb-n3', 3.2); fade(tl, '#gb-cite', 3.6); },
       (tl) => { swap(tl, '#gb-p5', '#gb-p6', 0); tl.fromTo('#gs-tab2 tr:not(.mv-pick) td:nth-child(2), #gs-tab2 th:nth-child(2)', { backgroundColor: 'rgba(255,246,209,0)' }, { backgroundColor: 'rgba(255,246,209,1)', duration: 0.5 }, 0.4); },
       (tl) => { swap(tl, '#gb-p6', '#gb-p7', 0); },
       (tl) => { blur(tl, '#gb-line', 0, 0.55); },
@@ -1264,7 +1264,24 @@
     ];
   };
 
-  /* 2. Outline of the talk: one step, the rows come in order */
+  /* 2. Motivation: four cards, one per click */
+  S.motivation = () => [
+    (tl) => { title(tl, '#mtv-title'); tl.fromTo('#mtv-c0', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 0.5); tl.fromTo('#mtv-c1, #mtv-c2, #mtv-c3', { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0); },
+    (tl) => { tl.fromTo('#mtv-c1', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 0); },
+    (tl) => { tl.fromTo('#mtv-c2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 0); },
+    (tl) => { tl.fromTo('#mtv-c3', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 0); },
+  ];
+
+  /* 3. Objectives: the problem, then the three objectives, then the line */
+  S.objectives = () => [
+    (tl) => { title(tl, '#obj-title'); tl.fromTo('#obj-band', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, 0.5); tl.fromTo('#obj-c0, #obj-c1, #obj-c2', { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0); },
+    (tl) => { tl.fromTo('#obj-c0', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 0); },
+    (tl) => { tl.fromTo('#obj-c1', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 0); },
+    (tl) => { tl.fromTo('#obj-c2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 0); },
+    (tl) => { blur(tl, '#obj-line', 0, 0.55); },
+  ];
+
+  /* 4. Outline of the talk: one step, the rows come in order */
   S.outline = () => [
     (tl) => { title(tl, '#olx-title'); tl.fromTo('.olx-r', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.12 }, 0.5); },
   ];
@@ -1282,7 +1299,7 @@
     (tl) => { title(tl, '#ftx-title'); slide(tl, '#ftx-p0', 0.6); tl.fromTo('#ftx-r0', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, 0.8); tl.fromTo('#ftx-r1, #ftx-r2', { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0); },
     (tl) => { swap(tl, '#ftx-p0', '#ftx-p1', 0); tl.to('#ftx-r1', { opacity: 1, duration: 0.5 }, 0.3); },
     (tl) => { swap(tl, '#ftx-p1', '#ftx-p2', 0); tl.to('#ftx-r2', { opacity: 1, duration: 0.5 }, 0.3); },
-    (tl) => { blur(tl, '#ftx-line', 0, 0.55); },
+    (tl) => { tl.fromTo('#ftx-pub', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 0); blur(tl, '#ftx-line', 0, 0.55); },
   ];
 
   /* A1. Why we can collapse: the proof. Static: everything is shown at once */
