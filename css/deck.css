@@ -1,0 +1,80 @@
+/* Defense deck v2. White pages, University of Michigan-Dearborn blue ink, maize accents, Lato.
+   Every slide is a 1920 x 1080 stage; elements are placed absolutely, as on a printed page. */
+:root {
+  --ink: #00274C; --ink-soft: #4A6785; --mute: #93A9BE; --rule: #D7DFE7; --panel: #EDF2F7;
+  --maize: #FFCB05; --maize-ink: #B07D0A; --maize-wash: #FFF6D1;
+  --esp: #5A3E2B; --lat: #B0863F; --tea: #6E8B3D; --red: #C0392B;
+  --font: Lato, "Helvetica Neue", Arial, sans-serif;
+}
+html, body, .reveal-viewport { background: #fff; }
+.reveal { font-family: var(--font); color: var(--ink); }
+.reveal .slides { text-align: left; }
+.reveal .slides section { width: 1920px; height: 1080px; padding: 0; top: 0; left: 0; }
+.reveal .slides section .step-frag { display: none !important; }
+/* print / PDF export: reveal.js collapses each slide to 1px, which would push bottom-anchored text onto the previous page */
+html.reveal-print .reveal .slides section, html.print-pdf .reveal .slides section { height: 1080px !important; min-height: 1080px !important; }
+.reveal h1 { margin: 0; }
+.reveal .progress { height: 5px; color: var(--maize); background: transparent; }
+.reveal .slide-number { background: transparent; color: var(--ink-soft); font-family: var(--font); font-size: 15px; right: 18px; bottom: 14px; }
+
+/* page furniture */
+.hd { position: absolute; left: 96px; top: 64px; }
+.title { font-size: 64px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; color: var(--ink); }
+.rule { width: 160px; height: 6px; background: var(--maize); margin-top: 16px; }
+.sub { font-size: 34px; color: var(--ink-soft); margin-top: 18px; }
+.line { position: absolute; left: 96px; right: 96px; bottom: 88px; font-size: 46px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.reveal em { font-style: normal; color: var(--maize-ink); }
+.reveal b { font-weight: 700; }
+.reveal sup { vertical-align: super; font-size: 0.6em; line-height: 0; }
+
+/* explanation panels: stacked in one place, one visible at a time */
+.panels { position: absolute; }
+.ph { position: absolute; left: 0; top: 0; width: 100%; }
+.panel { background: var(--panel); border-left: 6px solid var(--maize); border-radius: 10px; padding: 24px 32px; font-size: 32px; line-height: 1.4; color: var(--ink); }
+.panel .big { display: block; margin-top: 12px; font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.panel .small { display: block; margin-top: 6px; font-size: 26px; color: var(--ink-soft); }
+
+/* people */
+.person { position: absolute; width: 180px; text-align: center; }
+.face { width: 140px; height: 140px; border-radius: 50%; border: 4px solid var(--ink); background: #fff; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 700; color: var(--ink); }
+.name { font-size: 34px; font-weight: 700; margin-top: 10px; color: var(--ink); }
+
+/* drink tokens and chips */
+.tok { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 26px; vertical-align: middle; }
+.tok.sm { width: 34px; height: 34px; font-size: 19px; }
+.tok-e { background: var(--esp); } .tok-l { background: var(--lat); } .tok-t { background: var(--tea); }
+.chip { display: flex; align-items: center; justify-content: center; width: 120px; height: 40px; border-radius: 10px; color: #fff; font-weight: 700; font-size: 24px; }
+.drink { display: inline-flex; align-items: center; gap: 12px; font-size: 32px; color: var(--ink); }
+
+/* count blocks: a belief is a stack of blocks, one block per count */
+.col { display: flex; flex-direction: column-reverse; gap: 4px; width: 120px; height: 320px; border-bottom: 3px solid var(--ink); }
+.blk { width: 120px; height: 30px; border-radius: 6px; flex: none; }
+.blk-e { background: var(--esp); } .blk-l { background: var(--lat); } .blk-t { background: var(--tea); }
+
+/* speech bubble */
+.bubble { position: absolute; background: #fff; border: 3px solid var(--ink); border-radius: 20px; padding: 18px 28px; font-size: 36px; font-weight: 700; color: var(--ink); white-space: nowrap; transform-origin: 44px 100%; }
+.bubble::after { content: ""; position: absolute; left: 44px; bottom: -22px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 22px solid var(--ink); }
+.bubble::before { content: ""; position: absolute; left: 47px; bottom: -16px; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 18px solid #fff; z-index: 1; }
+
+/* a face-down order */
+.card { position: absolute; width: 120px; height: 150px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 700; color: var(--ink-soft); }
+
+/* the worlds grid */
+.cell { position: relative; width: 190px; height: 140px; border: 2px solid var(--rule); border-radius: 10px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.cell .pair { display: flex; gap: 10px; }
+.cell .p { font-size: 36px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cell .ring { position: absolute; inset: -4px; border: 5px solid var(--maize); border-radius: 12px; background: rgba(255, 203, 5, 0.12); opacity: 0; pointer-events: none; }
+
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; }
+.frac > span:first-child { border-bottom: 3px solid currentColor; padding: 0 6px; }
+.frac > span:last-child { padding: 0 6px; }
+/* the university mark on every content slide, bottom left */
+.reveal .slides section .brand { position: absolute; left: 96px; bottom: 26px; height: 26px; width: auto; margin: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; display: block; }
+
+/* formulas: the thesis's notation behind a slide's numbers (KaTeX, typeset on load) */
+.reveal .katex { font-size: 1.04em; color: inherit; }
+.fx { position: absolute; box-sizing: border-box; background: #fff; border: 2px solid var(--rule); border-left: 6px solid var(--ink); border-radius: 10px; padding: 12px 26px 34px; font-size: 27px; line-height: 1.5; color: var(--ink); }
+.fx .fx-tag { display: inline-block; margin-right: 12px; font-size: 18px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.fx .fx-src { position: absolute; right: 18px; bottom: 8px; font-size: 18px; color: var(--ink-soft); }
+.fx .fx-row { white-space: nowrap; }
+.fx .fx-gap { display: inline-block; width: 36px; }
